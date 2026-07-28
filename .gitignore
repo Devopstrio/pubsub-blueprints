@@ -1,0 +1,18 @@
+# OpenTofu / Terraform local files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Crash logs
+crash.log
+
+# OS & IDE files
+.DS_Store
+.idea/
+.vscode/
