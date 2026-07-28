@@ -1,0 +1,33 @@
+name: OpenTofu PubSub Blueprints CI Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate-opentofu:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup OpenTofu
+      uses: opentofu/setup-opentofu@v1
+      with:
+        tofu_version: "1.8.5"
+
+    - name: OpenTofu Format Check
+      run: tofu fmt -check -recursive
+
+    - name: Validate AWS SNS/SQS Blueprint
+      run: |
+        cd blueprints/aws-sns-sqs
+        tofu init -backend=false
+        tofu validate
+
+    - name: Validate Azure EventGrid Blueprint
+      run: |
+        cd blueprints/azure-eventgrid
+        tofu init -backend=false
+        tofu validate
